@@ -1,0 +1,26 @@
+Los Santos Talk 1.0.0 - install
+
+Talk to any pedestrian: real directions, real news, real consequences
+
+REQUIREMENTS (GTA V Legacy, story mode)
+  - ScriptHookV matching your game build
+  - ScriptHookVDotNet 3 3.7.0 nightly (built against nightly.188)
+  - Python 3 and an LLM provider API key (OPENAI_API_KEY) only for the optional AI bridge, supplied by the user (optional)
+
+INSTALL
+  1. Right-click the zip > Properties > Unblock, then extract it.
+  2. Copy the "scripts" folder into your GTA V folder (next to GTA5.exe). It adds:
+     scripts/LosSantosTalk.dll
+     scripts/LosSantosTalk.ini
+  3. Start story mode.
+
+CONTROLS
+  Ctrl+Shift+B           Approach / talk to the person you are looking at
+  Ctrl+Shift+N           Leave the conversation
+  Ctrl+Shift+M           Mod on/off
+
+UNINSTALL
+  Delete the files above (plus the .log / state files the mod created next to them).
+
+Never use script mods in GTA Online.
+Docs, source and bug reports: https://github.com/martzloffeyden-hub/GTA-LOS-SANTOS-TALK

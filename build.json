@@ -1,0 +1,6 @@
+{ "name": "Los Santos Talk", "version": "1.0.0",
+  "assemblies": [ { "name": "LosSantosTalk", "target": "library", "sources": ["src/*.cs"], "refs": ["ScriptHookVDotNet3.dll"], "extra": ["/r:System.Web.Extensions.dll"] } ],
+  "tests": [ { "name": "TalkTests", "sources": ["src/DialogueBrain.cs", "tests/Tests.cs"] } ],
+  "script_types": [ { "assembly": "LosSantosTalk", "type": "LosSantosTalk.NpcTalk" } ],
+  "package": { "scripts/LosSantosTalk.dll": "build/LosSantosTalk.dll", "scripts/LosSantosTalk.ini": "LosSantosTalk.ini" },
+  "runtime_files": ["scripts/LosSantosTalk.log"] }

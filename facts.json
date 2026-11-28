@@ -1,0 +1,113 @@
+{
+  "name": "Los Santos Talk",
+  "repo": "GTA-LOS-SANTOS-TALK",
+  "assembly": "LosSantosTalk",
+  "category": "city",
+  "tagline": "Talk to any pedestrian: real directions, real news, real consequences",
+  "summary": "Walk up to a pedestrian, type a sentence and they answer as a person with a name, a job, a temper and a memory of you. They give real directions to the nearest hospital or gas station, talk about the gunshots they heard, and react to insults, threats and robberies. An optional local bridge can hand the reply to an LLM that you configure yourself.",
+  "highlights": [
+    "Every NPC has a stable name, job, temper and courage and remembers your first name",
+    "Directions to real landmarks with compass direction, distance and street",
+    "Replies use the real time, weather, wanted level, nearby cops, fires, bodies and recent gunshots",
+    "Insults, threats and armed robbery have consequences: walk off, fight, flee, call the police, hand over cash",
+    "Fights started by an insult are fists only and stop before the player can die",
+    "Optional AI bridge: bring your own API key, loopback only, off by default"
+  ],
+  "how_it_works": "DialogueBrain (pure, tested) normalises the typed sentence and matches keyword rules in a fixed priority order; NPC identity is derived from the entity handle so it never changes. NpcTalk reads the facts from the game, shows the reply as a subtitle and carries out the Reaction (walk away, fight, flee, call the police, arrest, give or take money). WatchFight disarms the opponent and ends the fight before the player's health reaches the death threshold. An optional bridge call to a local Python server can replace the answer with an LLM reply.",
+  "controls": [
+    {
+      "keys": "Ctrl+Shift+B",
+      "action": "Approach / talk to the person you are looking at"
+    },
+    {
+      "keys": "Ctrl+Shift+N",
+      "action": "Leave the conversation"
+    },
+    {
+      "keys": "Ctrl+Shift+M",
+      "action": "Mod on/off"
+    }
+  ],
+  "requirements": [
+    {
+      "name": "ScriptHookVDotNet 3",
+      "version": "3.7.0 nightly (built against nightly.188)",
+      "required": true
+    },
+    {
+      "name": "Python 3 and an LLM provider API key (OPENAI_API_KEY)",
+      "version": "only for the optional AI bridge, supplied by the user",
+      "required": false
+    }
+  ],
+  "config": [
+    {
+      "section": "General",
+      "key": "Enabled",
+      "default": "true",
+      "description": "Enabled"
+    },
+    {
+      "section": "AI",
+      "key": "Enabled",
+      "default": "false",
+      "description": "Optional local AI bridge (127.0.0.1 only), disabled by default."
+    }
+  ],
+  "bus": {
+    "publishes": [],
+    "reads": []
+  },
+  "tests": {
+    "count": 24,
+    "bench": "tests/Tests.cs",
+    "what": "DialogueBrain: accent removal, sanitizer, stable identity, real directions and distance phrases, world facts, name memory, robbery, threats, insults, arrest, goodbye, gifts."
+  },
+  "stats": {
+    "cs_lines": 1307,
+    "source_files": 3
+  },
+  "status": {
+    "level": "loaded",
+    "evidence": "LosSantosTalk.log has 12 START lines over 2026-11-11 to 2026-11-16 and no conversation events or errors; the mod started in game on several days but no actual conversation is logged."
+  },
+  "compat": {
+    "legacy": "supported",
+    "enhanced_compile": "ok",
+    "enhanced_runtime": "untested"
+  },
+  "player_safety": "Insult fights are fists only: the opponent is disarmed every tick and walks away as soon as the player's health falls below half of the range above the death threshold, so the fight cannot kill the player. A threatened NPC, a robbed NPC or a cop can raise the wanted level to 1 star.",
+  "limitations": [
+    "Keyword matching is English only; other sentences get generic replies unless the AI bridge is used",
+    "No real conversation logged yet",
+    "Only the conversation opponent is controlled in a fight",
+    "The AI bridge sends player text to a third-party provider while it runs"
+  ],
+  "roadmap": [
+    "Pass the NPC's job to the AI bridge instead of its name",
+    "More landmarks and richer small talk"
+  ],
+  "history": [
+    {
+      "date": "2026-11-11",
+      "event": "Los Santos Talk project created and first game start logged"
+    },
+    {
+      "date": "2026-11-14",
+      "event": "Refactoring (backup and rollback script)"
+    },
+    {
+      "date": "2026-11-16",
+      "event": "Last game start logged"
+    }
+  ],
+  "human_contributions": [
+    "The project owner's rule: fights started by insults must never kill the player, hence the disarmed fists-only fight watcher",
+    "The project owner asked for an optional AI bridge that is local only, disabled by default and never stores the key"
+  ],
+  "source_matched": "LosSantosTalk.dll in the project folder has the same SHA-256 as the one installed in the game scripts folder (341C20DB...)",
+  "excluded": [
+    "Compiled DLL and test exe, installer/uninstaller/rollback scripts, backup and cache folders",
+    "French README"
+  ]
+}
